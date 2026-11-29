@@ -2,7 +2,7 @@
 
 [English README](README.md)
 
-Home Assistant-integratie (HACS, custom repository) die een **Remeha eTwist** combineert met
+Home Assistant-integratie (Marketplace / HACS custom repository) die een **Remeha eTwist** combineert met
 **tado slimme radiatorknoppen** voor zoneregeling. Alles stel je in via de interface.
 
 > **Status: niet getest op een echte installatie.** Geschreven zonder toegang tot Home Assistant,
@@ -24,14 +24,19 @@ Home Assistant-integratie (HACS, custom repository) die een **Remeha eTwist** co
 - eTwist als enige regelaar op de ketel (tado-thermostaat weg), via de HA-integratie
   [remeha_home](https://github.com/msvisser/remeha_home) (geeft een `climate`-entiteit).
 - De tado-integratie in HA met de radiatorknoppen (`climate`-entiteiten).
-- Home Assistant 2024.12 of nieuwer.
+- Home Assistant 2024.12 of nieuwer (de Marketplace vraagt 2026.11 of nieuwer; oudere versies gebruiken HACS).
 
 ## Installeren
-1. HACS → ⋮ → *Custom repositories* → URL van deze repo, categorie *Integration*.
-2. Download *ETZone* en herstart Home Assistant.
-3. Instellingen → Apparaten en services → Integratie toevoegen → *ETZone*.
-4. Kies de eTwist en de radiatorknoppen. Daarna kun je onder *Configureren* hysterese, boost,
-   maximaal setpoint, vertragingen en minimale tijd tussen eTwist-wijzigingen aanpassen.
+
+### Home Assistant Marketplace (2026.11 of nieuwer)
+1. Open **Instellingen → Marketplace**, accepteer de risicomelding en kies **Add from link** (rechtsboven; de Nederlandse knoptekst kan afwijken).
+2. Vul bij **GitHub link** `Wunterslauss/ETZone` in en kies **Add**. Home Assistant vraagt om een GitHub-verbinding (apparaatlogin, alleen leesrechten op publieke repo's).
+3. Open de ETZone-pagina en kies **Install**. Is een herstart nodig, gebruik dan de reparatie onder Instellingen → Systeem → Reparaties.
+4. Instellingen → Apparaten en services → Integratie toevoegen → *ETZone*.
+5. Kies de eTwist en de radiatorknoppen. Onder *Configureren* pas je hysterese, boost, maximaal setpoint, vertragingen, de minimale tijd tussen eTwist-wijzigingen en het overnemen van tado-wijzigingen aan.
+
+### Oudere Home Assistant met HACS
+HACS → ⋮ → *Custom repositories* → `https://github.com/Wunterslauss/ETZone`, categorie *Integration*, download *ETZone*, herstart en ga verder bij stap 4.
 
 Repository: https://github.com/Wunterslauss/ETZone
 

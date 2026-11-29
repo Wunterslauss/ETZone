@@ -2,9 +2,11 @@
 
 # ETZone
 
+<!-- ha-marketplace:exclude-start -->
 [Nederlandse README](README.nl.md)
+<!-- ha-marketplace:exclude-end -->
 
-A Home Assistant integration (HACS custom repository) that combines a **Remeha eTwist** thermostat with
+A Home Assistant integration (Marketplace / HACS custom repository) that combines a **Remeha eTwist** thermostat with
 **tado smart radiator valves** for zone control. Everything is set up through the Home Assistant interface.
 
 > **Status: early.** Tested in a Home Assistant test harness and in a local Home Assistant instance with simulated
@@ -28,14 +30,19 @@ request from every room.
 - An eTwist as the only controller on the boiler (no tado thermostat in the loop), exposed to Home Assistant through
   [remeha_home](https://github.com/msvisser/remeha_home) as a `climate` entity.
 - The tado integration with your radiator valves as `climate` entities.
-- Home Assistant 2024.12 or newer.
+- Home Assistant 2024.12 or newer (the Marketplace needs 2026.11 or newer; older versions use HACS).
 
 ## Installation
-1. HACS → ⋮ → **Custom repositories** → add this repository, category **Integration**.
-2. Download **ETZone** and restart Home Assistant.
-3. Settings → Devices & services → **Add integration** → **ETZone**.
-4. Select the eTwist and the radiator valves. Afterwards open **Configure** to change hysteresis, boost,
-   maximum setpoint, delays and the minimum time between eTwist changes.
+
+### Home Assistant Marketplace (2026.11 or newer)
+1. Open **Settings → Marketplace**, accept the risk notice, and select **Add from link** (upper-right corner).
+2. Under **GitHub link** enter `Wunterslauss/ETZone` and select **Add**. Home Assistant asks you to connect to GitHub (device sign-in, public read access only).
+3. Open the ETZone page and select **Install**. If Home Assistant says a restart is needed, use the repair under Settings → System → Repairs.
+4. Settings → Devices & services → **Add integration** → **ETZone**.
+5. Select the eTwist and the radiator valves. Afterwards open **Configure** to change hysteresis, boost, maximum setpoint, delays, the minimum time between eTwist changes and whether changes made in the tado app are adopted.
+
+### Older Home Assistant with HACS
+HACS → ⋮ → **Custom repositories** → add `https://github.com/Wunterslauss/ETZone`, category **Integration**, download **ETZone**, restart, then continue with step 4 above.
 
 ## Screenshots
 Captured on a local Home Assistant instance with simulated climate entities named like a real setup.
@@ -64,6 +71,7 @@ The device page shows the integration running: heat demand is *on*, and the brid
 - With a hybrid system, Remeha decides between heat pump and boiler. A higher eTwist setpoint can change gas usage.
 - Removing a room in the options leaves its old entities behind; delete them by hand.
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 ```powershell
 pip install -r requirements_test.txt
@@ -73,6 +81,8 @@ On Windows `tests/conftest.py` disables the socket blocking of pytest-socket, be
 
 The icon (`custom_components/etzone/brand/`) is a dial split into four zones with a flame. Newer Home Assistant
 versions can show it for custom integrations; older ones ignore the folder.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## License
 

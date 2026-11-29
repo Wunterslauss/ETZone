@@ -1,7 +1,7 @@
 {
   "domain": "etzone",
   "name": "ETZone",
-  "codeowners": [],
+  "codeowners": ["@Wunterslauss"],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/Wunterslauss/ETZone",
