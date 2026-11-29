@@ -4,10 +4,10 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/Wunterslauss/WPGo",
+  "documentation": "https://github.com/Wunterslauss/ETZone",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/Wunterslauss/WPGo/issues",
+  "issue_tracker": "https://github.com/Wunterslauss/ETZone/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "0.1.0"

@@ -33,7 +33,7 @@ Home Assistant-integratie (HACS, custom repository) die een **Remeha eTwist** co
 4. Kies de eTwist en de radiatorknoppen. Daarna kun je onder *Configureren* hysterese, boost,
    maximaal setpoint, vertragingen en minimale tijd tussen eTwist-wijzigingen aanpassen.
 
-Repository: https://github.com/Wunterslauss/WPGo (privé).
+Repository: https://github.com/Wunterslauss/ETZone
 
 ## Veilig testen
 1. Laat *Zoneregeling actief* uit; controleer of de sensor **Warmtevraag zones** klopt.
