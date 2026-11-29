@@ -38,6 +38,7 @@
         "description": "Pas de zones en de afstelling aan. De integratie herlaadt na opslaan.",
         "data": {
           "rooms": "Tado-radiatorknoppen (zones)",
+          "adopt_external_changes": "Wijzigingen uit de tado-app of een thermostaatkaart overnemen",
           "hysteresis": "Hysterese (°C onder doel voordat vraag ontstaat)",
           "boost": "Boost boven de eTwist-kamertemperatuur (°C)",
           "max_setpoint": "Maximaal eTwist-setpoint (°C)",

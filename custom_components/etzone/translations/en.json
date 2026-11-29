@@ -38,6 +38,7 @@
         "description": "Change the zones and tuning. The integration reloads when you save.",
         "data": {
           "rooms": "Tado radiator valves (zones)",
+          "adopt_external_changes": "Adopt changes made in the tado app or on a climate card",
           "hysteresis": "Hysteresis (°C below target before demand starts)",
           "boost": "Boost above the eTwist room temperature (°C)",
           "max_setpoint": "Maximum eTwist setpoint (°C)",

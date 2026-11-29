@@ -23,6 +23,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONF_ADOPT,
     CONF_BOOST,
     CONF_DELAY_OFF,
     CONF_DELAY_ON,
@@ -31,6 +32,7 @@ from .const import (
     CONF_MAX_SETPOINT,
     CONF_MIN_WRITE_INTERVAL,
     CONF_ROOMS,
+    DEFAULT_ADOPT,
     DEFAULT_BOOST,
     DEFAULT_DELAY_OFF,
     DEFAULT_DELAY_ON,
@@ -40,10 +42,13 @@ from .const import (
     DEFAULT_ROOM_TARGET,
     DOMAIN,
     ETWIST_TOLERANCE,
+    MAX_TARGET,
+    MIN_TARGET,
     PERIODIC_ETWIST_MINUTES,
     PERIODIC_ROOMS_MINUTES,
     ROOM_TOLERANCE,
     STORAGE_VERSION,
+    WRITE_GRACE_SECONDS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -65,6 +70,7 @@ class Room:
     name: str
     enabled: bool = True
     target: float = DEFAULT_ROOM_TARGET
+    write_until: datetime | None = None  # grace window after our own write
 
     @property
     def slug(self) -> str:
@@ -91,6 +97,7 @@ class ZoneController:
         self.min_write_interval = float(
             opts.get(CONF_MIN_WRITE_INTERVAL, DEFAULT_MIN_WRITE_INTERVAL)
         )
+        self.adopt = bool(opts.get(CONF_ADOPT, DEFAULT_ADOPT))
 
         # Runtime state (switches/numbers restore their own values).
         self.active = False  # master switch: nothing is written while False
@@ -212,7 +219,41 @@ class ZoneController:
             return
         if old is None or old.state in _BAD_STATES:
             self.hass.async_create_task(self.async_sync_rooms())
+        elif self.adopt:
+            self._maybe_adopt(entity_id, old, event.data.get("new_state"))
         self.hass.async_create_task(self.async_evaluate())
+
+    @callback
+    def _maybe_adopt(self, entity_id: str, old: Any, new: Any) -> None:
+        """Take over a change made outside ETZone (tado app, climate card)."""
+        room = self.rooms.get(entity_id)
+        if room is None or new is None or new.state in _BAD_STATES:
+            return
+        if room.write_until is not None and dt_util.utcnow() < room.write_until:
+            return  # this is (probably) the echo of our own write
+
+        changed = False
+        new_t = _float(new.attributes.get("temperature"))
+        old_t = _float(old.attributes.get("temperature"))
+        if (
+            new.state == "heat"
+            and new_t is not None
+            and new_t != old_t
+            and MIN_TARGET <= new_t <= MAX_TARGET
+            and abs(new_t - room.target) > ROOM_TOLERANCE
+        ):
+            room.target = new_t
+            changed = True
+        if new.state != old.state:
+            if new.state == "off" and room.enabled:
+                room.enabled = False
+                changed = True
+            elif new.state == "heat" and old.state == "off" and not room.enabled:
+                room.enabled = True
+                changed = True
+        if changed:
+            _LOGGER.debug("Adopted external change on %s", entity_id)
+            self._notify()
 
     async def _tick_etwist(self, _now: datetime) -> None:
         await self.async_sync_etwist(force=True)
@@ -291,6 +332,7 @@ class ZoneController:
                         or current is None
                         or abs(current - room.target) > ROOM_TOLERANCE
                     ):
+                        self._mark_write(room)
                         await self._call(
                             "set_temperature",
                             {
@@ -300,10 +342,14 @@ class ZoneController:
                             },
                         )
                 elif state.state != "off":
+                    self._mark_write(room)
                     await self._call(
                         "set_hvac_mode",
                         {"entity_id": room.entity_id, "hvac_mode": "off"},
                     )
+
+    def _mark_write(self, room: Room) -> None:
+        room.write_until = dt_util.utcnow() + timedelta(seconds=WRITE_GRACE_SECONDS)
 
     # ----------------------------------------------------------------- eTwist
     async def async_sync_etwist(self, force: bool = False) -> None:

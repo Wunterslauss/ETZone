@@ -13,6 +13,10 @@ CONF_MAX_SETPOINT = "max_setpoint"
 CONF_DELAY_ON = "delay_on"
 CONF_DELAY_OFF = "delay_off"
 CONF_MIN_WRITE_INTERVAL = "min_write_interval"
+CONF_ADOPT = "adopt_external_changes"
+
+DEFAULT_ADOPT = True  # take over changes made in the tado app / climate card
+WRITE_GRACE_SECONDS = 90  # ignore tado state changes this long after our own write
 
 DEFAULT_HYSTERESIS = 0.4  # degrees C
 DEFAULT_BOOST = 1.0  # degrees C above the eTwist's measured room temperature

@@ -45,7 +45,7 @@ Repository: https://github.com/Wunterslauss/WPGo (privé).
 ## Beperkingen
 - Remeha Home en tado zijn cloud-API's. Daarom schrijft de integratie alleen bij een echt verschil
   en met een minimale tijd tussen eTwist-wijzigingen.
-- Een wijziging die je handmatig op een tado-knop doet, wordt bij de volgende synchronisatie
+- Synchronisatie werkt twee kanten op: een wijziging in de tado-app of op een thermostaatkaart wordt overgenomen in de zoneschakelaar en het doel (optie *Wijzigingen uit de tado-app of een thermostaatkaart overnemen*, standaard aan). Met de optie uit wordt zo'n wijziging bij de volgende synchronisatie
   (elke 30 minuten of bij wijziging van zone/doel) teruggezet.
 - Bij een hybride systeem bepaalt Remeha of de warmtepomp of de ketel draait. Een hoger
   eTwist-setpoint kan het gasverbruik beïnvloeden.

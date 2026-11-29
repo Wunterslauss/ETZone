@@ -11,6 +11,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector
 
 from .const import (
+    CONF_ADOPT,
     CONF_BOOST,
     CONF_DELAY_OFF,
     CONF_DELAY_ON,
@@ -19,6 +20,7 @@ from .const import (
     CONF_MAX_SETPOINT,
     CONF_MIN_WRITE_INTERVAL,
     CONF_ROOMS,
+    DEFAULT_ADOPT,
     DEFAULT_BOOST,
     DEFAULT_DELAY_OFF,
     DEFAULT_DELAY_ON,
@@ -112,6 +114,9 @@ class ZonesOptionsFlow(OptionsFlow):
                 vol.Required(
                     CONF_ROOMS, default=current.get(CONF_ROOMS, [])
                 ): _climate_selector(multiple=True),
+                vol.Required(
+                    CONF_ADOPT, default=current.get(CONF_ADOPT, DEFAULT_ADOPT)
+                ): selector.BooleanSelector(),
                 vol.Required(
                     CONF_HYSTERESIS,
                     default=current.get(CONF_HYSTERESIS, DEFAULT_HYSTERESIS),

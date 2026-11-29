@@ -60,7 +60,7 @@ The device page shows the integration running: heat demand is *on*, and the brid
 
 ## Limitations
 - Remeha Home and tado are cloud APIs. ETZone only writes on a real difference and waits a minimum time between eTwist changes.
-- A manual change on a tado valve is reverted on the next sync (every 30 minutes, or when a zone or target changes).
+- Sync is two-way: a change made in the tado app or on a climate card is adopted into the zone switch and target (option **Adopt changes made in the tado app or on a climate card**, on by default). Echoes of ETZone's own writes are ignored for 90 seconds. With the option off, such changes are reverted on the next sync (every 30 minutes, or when a zone or target changes).
 - With a hybrid system, Remeha decides between heat pump and boiler. A higher eTwist setpoint can change gas usage.
 - Removing a room in the options leaves its old entities behind; delete them by hand.
 
