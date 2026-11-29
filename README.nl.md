@@ -57,3 +57,7 @@ pip install -r requirements_test.txt
 pytest tests
 ```
 Op Windows past `tests/conftest.py` de socket-blokkade van pytest-socket aan, omdat asyncio daar een lokaal socketpaar nodig heeft.
+
+## Licentie
+
+MIT, zie [LICENSE](LICENSE).

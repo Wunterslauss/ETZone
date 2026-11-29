@@ -73,3 +73,7 @@ On Windows `tests/conftest.py` disables the socket blocking of pytest-socket, be
 
 The icon (`custom_components/etzone/brand/`) is a dial split into four zones with a flame. Newer Home Assistant
 versions can show it for custom integrations; older ones ignore the folder.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
