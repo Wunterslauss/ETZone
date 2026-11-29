@@ -1,57 +1,75 @@
-# eTwist Tado Zones
+<p align="center"><img src="docs/images/icon.png" width="96" alt="ETZone icon"></p>
 
-Home Assistant-integratie (HACS, custom repository) die een **Remeha eTwist** combineert met
-**tado slimme radiatorknoppen** voor zoneregeling. Alles stel je in via de interface.
+# ETZone
 
-> **Status: niet getest op een echte installatie.** Geschreven zonder toegang tot Home Assistant,
-> Remeha of tado. Begin met alleen de zone-schakelaars en houd de brug uit.
+[Nederlandse README](README.nl.md)
 
-## Wat het doet
-- Per gekozen radiatorknop: een schakelaar **Zone ...** en een getal **Doel ...**.
-  Zone aan → tado-knop op *heat* met het doel. Zone uit → knop *off*.
-- **Warmtevraag zones** (binary sensor): aan zodra een ingeschakelde kamer meer dan de hysterese
-  onder doel zit; blijft aan tot het doel is gehaald, met in- en uitschakelvertraging.
-- **Warmtevraag-brug** (schakelaar): bij warmtevraag zet de integratie het eTwist-setpoint tijdelijk op
-  *kamertemperatuur eTwist + boost* (maximaal het ingestelde maximum, nooit lager dan het oorspronkelijke
-  setpoint). Is de vraag weg, dan zet hij het oorspronkelijke setpoint terug. Dat setpoint wordt bewaard,
-  ook na een herstart. Zonder brug raakt de integratie de eTwist niet aan.
-- **Zoneregeling actief** (hoofdschakelaar, standaard uit): zolang die uit staat, wordt er niets naar
-  tado of de eTwist geschreven.
+A Home Assistant integration (HACS custom repository) that combines a **Remeha eTwist** thermostat with
+**tado smart radiator valves** for zone control. Everything is set up through the Home Assistant interface.
 
-## Vereisten
-- eTwist als enige regelaar op de ketel (tado-thermostaat weg), via de HA-integratie
-  [remeha_home](https://github.com/msvisser/remeha_home) (geeft een `climate`-entiteit).
-- De tado-integratie in HA met de radiatorknoppen (`climate`-entiteiten).
-- Home Assistant 2024.12 of nieuwer.
+> **Status: early.** Tested in a Home Assistant test harness and in a local Home Assistant instance with simulated
+> climate entities (the screenshots below). It has **not** been tried against a real eTwist or real tado valves yet.
+> Start with *Zone control active* on, the *heat demand bridge* off, and watch what happens.
 
-## Installeren
-1. HACS → ⋮ → *Custom repositories* → URL van deze repo, categorie *Integration*.
-2. Download *eTwist Tado Zones* en herstart Home Assistant.
-3. Instellingen → Apparaten en services → Integratie toevoegen → *eTwist Tado Zones*.
-4. Kies de eTwist en de radiatorknoppen. Daarna kun je onder *Configureren* hysterese, boost,
-   maximaal setpoint, vertragingen en minimale tijd tussen eTwist-wijzigingen aanpassen.
+## What it does
+- For every tado radiator valve you pick: a **Zone** switch and a **Target** temperature.
+  Zone on → the valve is set to *heat* at the target. Zone off → the valve is turned *off*.
+- **Zones heat demand** (binary sensor): turns on when an enabled zone is more than the hysteresis below its target,
+  stays on until the target is reached, with configurable on/off delays.
+- **Heat demand bridge** (switch): while there is heat demand, ETZone raises the eTwist setpoint to
+  *eTwist room temperature + boost* (capped at a maximum, never lower than the original setpoint) and restores the original
+  setpoint afterwards. The original setpoint is stored, also across restarts. With the bridge off, ETZone never touches the eTwist.
+- **Zone control active** (master switch, off by default): while off, nothing is written to tado or the eTwist.
 
-Repository: https://github.com/Wunterslauss/WPGo (privé).
+The bridge is a workaround: it makes the eTwist believe the living room is cold. It does not replace a real heat
+request from every room.
 
-## Veilig testen
-1. Laat *Zoneregeling actief* uit; controleer of de sensor **Warmtevraag zones** klopt.
-2. Zet *Zoneregeling actief* aan, brug uit: kijk of de tado-knoppen de doelen volgen.
-3. Test handmatig in Ontwikkelhulpmiddelen → Acties of `climate.set_temperature` op je eTwist werkt
-   en of het zijn schema overschrijft. **Dit weet ik niet zeker.**
-4. Zet de brug pas daarna aan en volg een dag lang ketel- en warmtepompgedrag.
+## Requirements
+- An eTwist as the only controller on the boiler (no tado thermostat in the loop), exposed to Home Assistant through
+  [remeha_home](https://github.com/msvisser/remeha_home) as a `climate` entity.
+- The tado integration with your radiator valves as `climate` entities.
+- Home Assistant 2024.12 or newer.
 
-## Beperkingen
-- Remeha Home en tado zijn cloud-API's. Daarom schrijft de integratie alleen bij een echt verschil
-  en met een minimale tijd tussen eTwist-wijzigingen.
-- Een wijziging die je handmatig op een tado-knop doet, wordt bij de volgende synchronisatie
-  (elke 30 minuten of bij wijziging van zone/doel) teruggezet.
-- Bij een hybride systeem bepaalt Remeha of de warmtepomp of de ketel draait. Een hoger
-  eTwist-setpoint kan het gasverbruik beïnvloeden.
-- Kamers die je uit de lijst haalt laten oude entiteiten achter; verwijder die handmatig.
+## Installation
+1. HACS → ⋮ → **Custom repositories** → add this repository, category **Integration**.
+2. Download **ETZone** and restart Home Assistant.
+3. Settings → Devices & services → **Add integration** → **ETZone**.
+4. Select the eTwist and the radiator valves. Afterwards open **Configure** to change hysteresis, boost,
+   maximum setpoint, delays and the minimum time between eTwist changes.
 
-## Tests
+## Screenshots
+Captured on a local Home Assistant instance with simulated climate entities named like a real setup.
+
+| Setup | Selection |
+|---|---|
+| ![Setup dialog](docs/images/setup-empty.png) | ![Filled setup dialog](docs/images/setup-filled.png) |
+
+| Options | Device page |
+|---|---|
+| ![Options dialog](docs/images/options.png) | ![Device page](docs/images/device.png) |
+
+The device page shows the integration running: heat demand is *on*, and the bridge has raised the simulated eTwist from
+20.0 °C to 21.5 °C (its room temperature of 20.5 °C plus the 1.0 °C boost).
+
+## Testing it safely
+1. Leave **Zone control active** off and check that **Zones heat demand** behaves as expected.
+2. Switch **Zone control active** on with the bridge off: the tado valves should follow the targets.
+3. In Developer tools → Actions, try `climate.set_temperature` on your eTwist and see whether it accepts it and how it
+   interacts with its schedule. **This is unverified.**
+4. Only then enable the bridge, and watch the boiler and heat pump for a day.
+
+## Limitations
+- Remeha Home and tado are cloud APIs. ETZone only writes on a real difference and waits a minimum time between eTwist changes.
+- A manual change on a tado valve is reverted on the next sync (every 30 minutes, or when a zone or target changes).
+- With a hybrid system, Remeha decides between heat pump and boiler. A higher eTwist setpoint can change gas usage.
+- Removing a room in the options leaves its old entities behind; delete them by hand.
+
+## Development
 ```powershell
 pip install -r requirements_test.txt
 pytest tests
 ```
-Op Windows past `tests/conftest.py` de socket-blokkade van pytest-socket aan, omdat asyncio daar een lokaal socketpaar nodig heeft.
+On Windows `tests/conftest.py` disables the socket blocking of pytest-socket, because asyncio needs a local socket pair there.
+
+The icon (`custom_components/etzone/brand/`) is a dial split into four zones with a flame. Newer Home Assistant
+versions can show it for custom integrations; older ones ignore the folder.

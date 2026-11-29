@@ -31,6 +31,7 @@ async def async_setup_entry(
 class RoomTarget(ZoneEntity, NumberEntity):
     """Target temperature for one zone."""
 
+    _attr_translation_key = "target"
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_min_value = MIN_TARGET
@@ -41,7 +42,7 @@ class RoomTarget(ZoneEntity, NumberEntity):
     def __init__(self, controller: ZoneController, room: Room) -> None:
         super().__init__(controller, f"target_{room.slug}")
         self._room = room
-        self._attr_name = f"Doel {room.name}"
+        self._attr_translation_placeholders = {"room": room.name}
 
     @property
     def native_value(self) -> float:

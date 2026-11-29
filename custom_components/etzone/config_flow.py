@@ -1,4 +1,4 @@
-"""Config and options flow for eTwist Tado Zones."""
+"""Config and options flow for ETZone."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ class ZonesConfigFlow(ConfigFlow, domain=DOMAIN):
             errors = _validate(user_input, user_input[CONF_ETWIST])
             if not errors:
                 return self.async_create_entry(
-                    title="eTwist Tado Zones", data=user_input
+                    title="ETZone", data=user_input
                 )
 
         schema = vol.Schema(

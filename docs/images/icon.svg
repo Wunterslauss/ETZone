@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- round dial thermostat split into four zones, flame in the middle -->
+  <circle cx="128" cy="128" r="118" fill="#263238"/>
+  <g fill="none" stroke-width="20" stroke-linecap="round">
+    <path d="M128 28 A100 100 0 0 1 228 128" stroke="#FF7043"/>
+    <path d="M228 128 A100 100 0 0 1 128 228" stroke="#FFB74D"/>
+    <path d="M128 228 A100 100 0 0 1 28 128" stroke="#4DB6AC"/>
+    <path d="M28 128 A100 100 0 0 1 128 28" stroke="#64B5F6"/>
+  </g>
+  <circle cx="128" cy="128" r="72" fill="#37474F"/>
+  <path d="M128 66 C148 94 168 108 168 138 A40 40 0 0 1 88 138 C88 118 100 108 108 94 C112 106 118 110 122 110 C120 92 122 78 128 66 Z" fill="#FF7043"/>
+  <path d="M128 106 C140 122 150 130 150 146 A22 22 0 0 1 106 146 C106 136 112 130 118 122 C120 128 124 130 126 130 C125 120 126 112 128 106 Z" fill="#FFCA28"/>
+</svg>

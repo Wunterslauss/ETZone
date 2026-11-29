@@ -31,7 +31,7 @@ async def async_setup_entry(
 class ActiveSwitch(ZoneEntity, SwitchEntity):
     """Master switch. While off, nothing is written to tado or the eTwist."""
 
-    _attr_name = "Zoneregeling actief"
+    _attr_translation_key = "active"
     _attr_icon = "mdi:power"
 
     def __init__(self, controller: ZoneController) -> None:
@@ -56,7 +56,7 @@ class ActiveSwitch(ZoneEntity, SwitchEntity):
 class BridgeSwitch(ZoneEntity, SwitchEntity):
     """Raise the eTwist setpoint while any zone needs heat."""
 
-    _attr_name = "Warmtevraag-brug"
+    _attr_translation_key = "bridge"
     _attr_icon = "mdi:transit-connection-variant"
 
     def __init__(self, controller: ZoneController) -> None:
@@ -81,12 +81,13 @@ class BridgeSwitch(ZoneEntity, SwitchEntity):
 class RoomSwitch(ZoneEntity, SwitchEntity):
     """Zone on/off for one room."""
 
+    _attr_translation_key = "zone"
     _attr_icon = "mdi:radiator"
 
     def __init__(self, controller: ZoneController, room: Room) -> None:
         super().__init__(controller, f"zone_{room.slug}")
         self._room = room
-        self._attr_name = f"Zone {room.name}"
+        self._attr_translation_placeholders = {"room": room.name}
 
     @property
     def is_on(self) -> bool:

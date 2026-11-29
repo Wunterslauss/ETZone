@@ -1,4 +1,4 @@
-"""eTwist Tado Zones: zone control for a Remeha eTwist plus tado radiator valves."""
+"""ETZone: zone control for a Remeha eTwist plus tado radiator valves."""
 
 from __future__ import annotations
 

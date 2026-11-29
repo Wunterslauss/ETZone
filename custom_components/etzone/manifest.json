@@ -1,6 +1,6 @@
 {
-  "domain": "etwist_tado_zones",
-  "name": "eTwist Tado Zones",
+  "domain": "etzone",
+  "name": "ETZone",
   "codeowners": [],
   "config_flow": true,
   "dependencies": [],

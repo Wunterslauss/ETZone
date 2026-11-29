@@ -24,7 +24,7 @@ async def async_setup_entry(
 class ZonesDemand(ZoneEntity, BinarySensorEntity):
     """On while an enabled zone is too cold (with hysteresis and delays)."""
 
-    _attr_name = "Warmtevraag zones"
+    _attr_translation_key = "demand"
     _attr_icon = "mdi:fire-circle"
 
     def __init__(self, controller: ZoneController) -> None:

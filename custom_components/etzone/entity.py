@@ -20,7 +20,7 @@ class ZoneEntity(RestoreEntity):
         self._attr_unique_id = f"{controller.entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, controller.entry.entry_id)},
-            name="eTwist Tado Zones",
+            name="ETZone",
             manufacturer="Community",
             model="Zone controller",
         )

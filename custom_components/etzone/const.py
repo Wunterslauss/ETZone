@@ -1,8 +1,8 @@
-"""Constants for eTwist Tado Zones."""
+"""Constants for ETZone."""
 
 from homeassistant.const import Platform
 
-DOMAIN = "etwist_tado_zones"
+DOMAIN = "etzone"
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SWITCH]
 
 CONF_ETWIST = "etwist_entity"

@@ -2,7 +2,7 @@
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
 
-from custom_components.etwist_tado_zones.const import DOMAIN
+from custom_components.etzone.const import DOMAIN
 
 ET = "climate.etwist"
 SL = "climate.slaap"

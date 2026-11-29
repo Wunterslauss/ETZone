@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "eTwist Tado Zones",
+        "title": "ETZone",
         "description": "Pick the eTwist (Remeha Home) and the tado radiator valves you want to use as zones.",
         "data": {
           "etwist_entity": "eTwist (climate entity)",
@@ -16,6 +16,19 @@
     },
     "abort": {
       "single_instance_allowed": "Only a single instance is allowed."
+    }
+  },
+  "entity": {
+    "switch": {
+      "active": {"name": "Zone control active"},
+      "bridge": {"name": "Heat demand bridge"},
+      "zone": {"name": "Zone {room}"}
+    },
+    "number": {
+      "target": {"name": "Target {room}"}
+    },
+    "binary_sensor": {
+      "demand": {"name": "Zones heat demand"}
     }
   },
   "options": {

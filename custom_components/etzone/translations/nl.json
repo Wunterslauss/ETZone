@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "eTwist Tado Zones",
+        "title": "ETZone",
         "description": "Kies de eTwist (Remeha Home) en de tado-radiatorknoppen die je als zones wilt gebruiken.",
         "data": {
           "etwist_entity": "eTwist (climate-entiteit)",
@@ -16,6 +16,19 @@
     },
     "abort": {
       "single_instance_allowed": "Er kan maar één instantie worden toegevoegd."
+    }
+  },
+  "entity": {
+    "switch": {
+      "active": {"name": "Zoneregeling actief"},
+      "bridge": {"name": "Warmtevraag-brug"},
+      "zone": {"name": "Zone {room}"}
+    },
+    "number": {
+      "target": {"name": "Doel {room}"}
+    },
+    "binary_sensor": {
+      "demand": {"name": "Warmtevraag zones"}
     }
   },
   "options": {
