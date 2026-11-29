@@ -48,3 +48,10 @@ Repository: https://github.com/Wunterslauss/WPGo (privé).
 - Bij een hybride systeem bepaalt Remeha of de warmtepomp of de ketel draait. Een hoger
   eTwist-setpoint kan het gasverbruik beïnvloeden.
 - Kamers die je uit de lijst haalt laten oude entiteiten achter; verwijder die handmatig.
+
+## Tests
+```powershell
+pip install -r requirements_test.txt
+pytest tests
+```
+Op Windows past `tests/conftest.py` de socket-blokkade van pytest-socket aan, omdat asyncio daar een lokaal socketpaar nodig heeft.
