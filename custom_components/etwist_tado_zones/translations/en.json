@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "eTwist Tado Zones",
+        "description": "Pick the eTwist (Remeha Home) and the tado radiator valves you want to use as zones.",
+        "data": {
+          "etwist_entity": "eTwist (climate entity)",
+          "rooms": "Tado radiator valves (one per zone)"
+        }
+      }
+    },
+    "error": {
+      "no_rooms": "Select at least one radiator valve.",
+      "etwist_in_rooms": "The eTwist cannot also be a zone."
+    },
+    "abort": {
+      "single_instance_allowed": "Only a single instance is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "Change the zones and tuning. The integration reloads when you save.",
+        "data": {
+          "rooms": "Tado radiator valves (zones)",
+          "hysteresis": "Hysteresis (°C below target before demand starts)",
+          "boost": "Boost above the eTwist room temperature (°C)",
+          "max_setpoint": "Maximum eTwist setpoint (°C)",
+          "delay_on": "Delay before heat demand turns on (min)",
+          "delay_off": "Delay before heat demand turns off (min)",
+          "min_write_interval": "Minimum time between eTwist changes (min)"
+        }
+      }
+    },
+    "error": {
+      "no_rooms": "Select at least one radiator valve.",
+      "etwist_in_rooms": "The eTwist cannot also be a zone."
+    }
+  }
+}

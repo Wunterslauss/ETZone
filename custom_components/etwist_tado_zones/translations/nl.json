@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "eTwist Tado Zones",
+        "description": "Kies de eTwist (Remeha Home) en de tado-radiatorknoppen die je als zones wilt gebruiken.",
+        "data": {
+          "etwist_entity": "eTwist (climate-entiteit)",
+          "rooms": "Tado-radiatorknoppen (één per zone)"
+        }
+      }
+    },
+    "error": {
+      "no_rooms": "Kies minimaal één radiatorknop.",
+      "etwist_in_rooms": "De eTwist mag niet ook als zone gekozen zijn."
+    },
+    "abort": {
+      "single_instance_allowed": "Er kan maar één instantie worden toegevoegd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen",
+        "description": "Pas de zones en de afstelling aan. De integratie herlaadt na opslaan.",
+        "data": {
+          "rooms": "Tado-radiatorknoppen (zones)",
+          "hysteresis": "Hysterese (°C onder doel voordat vraag ontstaat)",
+          "boost": "Boost boven de eTwist-kamertemperatuur (°C)",
+          "max_setpoint": "Maximaal eTwist-setpoint (°C)",
+          "delay_on": "Vertraging voor warmtevraag aan (min)",
+          "delay_off": "Vertraging voor warmtevraag uit (min)",
+          "min_write_interval": "Minimale tijd tussen eTwist-wijzigingen (min)"
+        }
+      }
+    },
+    "error": {
+      "no_rooms": "Kies minimaal één radiatorknop.",
+      "etwist_in_rooms": "De eTwist mag niet ook als zone gekozen zijn."
+    }
+  }
+}
